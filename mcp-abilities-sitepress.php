@@ -3,7 +3,7 @@
  * Plugin Name: MCP Abilities - SitePress
  * Plugin URI: https://devenia.com/plugins/mcp-abilities-sitepress/
  * Description: Native WPML translation, language, string and selected administration abilities for MCP.
- * Version: 0.3.75
+ * Version: 0.3.76
  * Requires at least: 6.9
  * Requires PHP: 8.0
  * Author: basicus
@@ -24,20 +24,9 @@ add_action( 'admin_init', static function () {
 	mcp_abilities_sitepress_Updater_Notice::register( __FILE__ );
 } );
 
-require_once __DIR__ . '/includes/translation-query-abilities.php';
-require_once __DIR__ . '/includes/translation-mutation-abilities.php';
-require_once __DIR__ . '/includes/language-switcher-abilities.php';
-require_once __DIR__ . '/includes/translation-link-audit-abilities.php';
-require_once __DIR__ . '/includes/translation-shell-abilities.php';
-require_once __DIR__ . '/includes/translation-integrity-abilities.php';
-require_once __DIR__ . '/includes/elementor-media-abilities.php';
 require_once __DIR__ . '/includes/attachment-text.php';
 require_once __DIR__ . '/includes/elementor-preview-language.php';
-require_once __DIR__ . '/includes/administration-abilities.php';
-require_once __DIR__ . '/includes/site-administration-abilities.php';
 require_once __DIR__ . '/includes/maintenance-abilities.php';
-require_once __DIR__ . '/includes/string-administration-abilities.php';
-require_once __DIR__ . '/includes/job-distribution-abilities.php';
 require_once __DIR__ . '/includes/public-file-helper-language.php';
 
 function mcp_wpml_ready(): bool {
@@ -1469,6 +1458,18 @@ function mcp_wpml_register_abilities(): void {
 	if (!mcp_wpml_ready()) {
 		return;
 	}
+
+	require_once __DIR__ . '/includes/translation-query-abilities.php';
+	require_once __DIR__ . '/includes/translation-mutation-abilities.php';
+	require_once __DIR__ . '/includes/language-switcher-abilities.php';
+	require_once __DIR__ . '/includes/translation-link-audit-abilities.php';
+	require_once __DIR__ . '/includes/translation-shell-abilities.php';
+	require_once __DIR__ . '/includes/translation-integrity-abilities.php';
+	require_once __DIR__ . '/includes/elementor-media-abilities.php';
+	require_once __DIR__ . '/includes/administration-abilities.php';
+	require_once __DIR__ . '/includes/site-administration-abilities.php';
+	require_once __DIR__ . '/includes/string-administration-abilities.php';
+	require_once __DIR__ . '/includes/job-distribution-abilities.php';
 
 	mcp_wpml_register_translation_query_abilities();
 

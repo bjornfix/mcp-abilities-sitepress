@@ -9,24 +9,24 @@ $domain = 'mcp-abilities-sitepress';
 $source = 'Maximum file size: %s';
 $checks = [];
 $original = determine_locale();
-foreach (['nb_NO', 'en_US'] as $locale) {
+foreach (['de_DE', 'en_US'] as $locale) {
     $switched = switch_to_locale($locale);
     if (!$switched && determine_locale() !== $locale) { throw new RuntimeException('Required locale absent'); }
     try {
         unload_textdomain($domain, true);
         $checks[$locale . ' without catalog retains original'] = mcp_wpml_public_file_helper_language($source, $source, 'formidable-pro') === $source;
-        if ($locale === 'nb_NO') {
+        if ($locale === 'de_DE') {
             global $wp_textdomain_registry;
             // Replace the process-local path already cached from the active plugin header.
             $wp_textdomain_registry->set($domain, $locale, dirname($catalog));
             unload_textdomain($domain, true);
         }
-        $expected = $locale === 'nb_NO' ? 'Maksimal filstørrelse: %s' : $source;
+        $expected = $locale === 'de_DE' ? 'Maximale Dateigröße: %s' : $source;
         $checks[$locale . ' automatic native catalog result'] = mcp_wpml_public_file_helper_language($source, $source, 'formidable-pro') === $expected;
         $checks[$locale . ' existing translation preserved'] = mcp_wpml_public_file_helper_language('Existing native translation', $source, 'formidable-pro') === 'Existing native translation';
         $checks[$locale . ' other domain preserved'] = mcp_wpml_public_file_helper_language($source, $source, 'other-domain') === $source;
-        if ($locale === 'nb_NO') {
-            $checks['Actual size placeholder preserved'] = sprintf(mcp_wpml_public_file_helper_language($source, $source, 'formidable-pro'), '12 MB') === 'Maksimal filstørrelse: 12 MB';
+        if ($locale === 'de_DE') {
+            $checks['Actual size placeholder preserved'] = sprintf(mcp_wpml_public_file_helper_language($source, $source, 'formidable-pro'), '12 MB') === 'Maximale Dateigröße: 12 MB';
         }
     } finally {
         unload_textdomain($domain, true);

@@ -24,6 +24,7 @@ if (!function_exists('wp_strip_all_tags')) {
 }
 
 require_once dirname(__DIR__) . '/mcp-abilities-sitepress.php';
+require_once dirname(__DIR__) . '/includes/translation-integrity-abilities.php';
 
 $parts = array();
 mcp_wpml_collect_elementor_text_values(

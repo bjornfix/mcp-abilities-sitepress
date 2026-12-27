@@ -2,7 +2,7 @@
 Contributors: basicus
 Tags: mcp, wpml, translation, ai, automation
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 0.3.76
 Requires PHP: 8.0
 License: GPLv2 or later
@@ -84,7 +84,7 @@ Elementor’s existing signed public previews use the previewed post’s WPML la
 = Compatibility =
 
 * Requires WordPress 6.9 or newer
-* Tested up to WordPress 7.1
+* Tested up to WordPress 7.2
 * Requires PHP 8.0 or newer
 * Native administration controls require WPML 4.7 or newer
 * String operations require matching WPML String Translation and its native string inventory API

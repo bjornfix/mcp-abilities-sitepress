@@ -7,7 +7,7 @@ Find missing WPML translations, manage selected native language and string setti
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-blue.svg)](https://wordpress.org/)
 [![PHP 8.0+](https://img.shields.io/badge/PHP-8.0%2B-purple.svg)](https://www.php.net/)
 
-**Stable tag:** 0.3.76 · **Tested up to:** WordPress 7.1 · **License:** GPLv2 or later
+**Stable tag:** 0.3.76 · **Tested up to:** WordPress 7.2 · **License:** GPLv2 or later
 
 **Tags:** mcp, wpml, translation, ai, automation
 
